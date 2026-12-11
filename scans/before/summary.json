@@ -1,0 +1,63 @@
+{
+  "semgrep_total": 308,
+  "semgrep_in_scope": 60,
+  "semgrep_by_rule_in_scope": {
+    "bwapp-xss-reflected-echo": 17,
+    "bwapp-client-controlled-security-level": 16,
+    "echoed-request": 14,
+    "tainted-sql-string": 3,
+    "insecure-document-method": 2,
+    "insecure-innerhtml": 2,
+    "bwapp-js-eval-of-server-data": 2,
+    "bwapp-xss-stored-db-echo": 2,
+    "eval-detected": 1,
+    "weak-crypto": 1
+  },
+  "semgrep_by_file_in_scope": {
+    "app/xss_eval.php": 8,
+    "app/xss_href-2.php": 5,
+    "app/xss_login.php": 4,
+    "app/xss_php_self.php": 4,
+    "app/xss_stored_3.php": 4,
+    "app/xss_ajax_1-2.php": 3,
+    "app/xss_ajax_2-2.php": 3,
+    "app/xss_get.php": 3,
+    "app/xss_href-3.php": 3,
+    "app/xss_post.php": 3,
+    "app/xss_stored_1.php": 3,
+    "app/js/html5.js": 2,
+    "app/js/xss_ajax_1.js": 2,
+    "app/xss_back_button.php": 2,
+    "app/xss_json.php": 2,
+    "app/xss_referer.php": 2,
+    "app/xss_stored_4.php": 2,
+    "app/xss_user_agent.php": 2,
+    "app/js/json2.js": 1,
+    "app/xss_custom_header.php": 1,
+    "app/xss_stored_2.php": 1
+  },
+  "retire_vulnerable_libs": [
+    {
+      "file": "app/js/jquery-1.4.4.min.js",
+      "component": "jquery",
+      "version": "1.4.4",
+      "vulns": 7,
+      "cves": [
+        "CVE-2011-4969",
+        "CVE-2012-6708",
+        "CVE-2015-9251",
+        "CVE-2019-11358",
+        "CVE-2020-11023",
+        "CVE-2020-7656"
+      ]
+    }
+  ],
+  "gitleaks_total": 1,
+  "gitleaks": [
+    {
+      "file": "app/top_security.php",
+      "line": 25,
+      "rule": "generic-api-key"
+    }
+  ]
+}

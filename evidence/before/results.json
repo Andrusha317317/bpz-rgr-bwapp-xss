@@ -1,0 +1,37 @@
+{
+  "V1": {
+    "raw_in_response": true,
+    "alert": true,
+    "alert_message": "V1 PHPSESSID=a1st3ottcl3jnjh6cn736oo3e2; security_level=0"
+  },
+  "V2": {
+    "raw_in_response": true,
+    "alert": true,
+    "alert_message": "PHPSESSID=gal7j0gp07e91cj2c4rimlvthj; security_level=1"
+  },
+  "V3": {
+    "raw_in_response": true,
+    "alert": true,
+    "alert_message": "V3"
+  },
+  "V4": {
+    "raw_in_response": true,
+    "alert": true,
+    "alert_message": "PHPSESSID=o1cal46ag87jeh4110lmmfh7qi; security_level=2"
+  },
+  "V5": {
+    "raw_in_response": true,
+    "alert": true,
+    "alert_message": "PHPSESSID=3vrnj0ihv24hn48vh17lohsv87; security_level=1"
+  },
+  "V6": {
+    "raw_in_response": true,
+    "alert": true,
+    "alert_message": "127.0.0.1"
+  },
+  "V7": {
+    "raw_in_response": true,
+    "alert": true,
+    "alert_message": "V7_UA"
+  }
+}

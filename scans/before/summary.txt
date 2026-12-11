@@ -1,0 +1,14 @@
+Semgrep: усього 308, в обсязі аудиту 60
+  bwapp-xss-reflected-echo: 17
+  bwapp-client-controlled-security-level: 16
+  echoed-request: 14
+  tainted-sql-string: 3
+  insecure-document-method: 2
+  insecure-innerhtml: 2
+  bwapp-js-eval-of-server-data: 2
+  bwapp-xss-stored-db-echo: 2
+  eval-detected: 1
+  weak-crypto: 1
+Retire.js: вразливих бібліотек 1
+  jquery 1.4.4 (app/js/jquery-1.4.4.min.js): 7 вразл.
+Gitleaks: знахідок 1

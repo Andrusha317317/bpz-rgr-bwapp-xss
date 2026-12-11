@@ -1,0 +1,33 @@
+digraph DFD {
+  graph [rankdir=LR, fontname="Liberation Sans", fontsize=12, nodesep=0.5, ranksep=0.8, dpi=200];
+  node  [fontname="Liberation Sans", fontsize=11];
+  edge  [fontname="Liberation Sans", fontsize=9];
+
+  attacker [label="E1. Атакувальник", shape=box, style=filled, fillcolor="#f8d7da"];
+  victim   [label="E2. Користувач\n(жертва, bee/admin)", shape=box, style=filled, fillcolor="#e2e3e5"];
+
+  subgraph cluster_browser {
+    label="TB1: браузер користувача"; style=dashed; color="#cc0000";
+    dom [label="P1. DOM / JavaScript\nсторінки bWAPP", shape=ellipse, style=filled, fillcolor="#fff3cd"];
+  }
+  subgraph cluster_server {
+    label="TB2: сервер застосунку (контейнер web)"; style=dashed; color="#cc0000";
+    php  [label="P2. PHP-сторінки XSS\n(xss_*.php)", shape=ellipse, style=filled, fillcolor="#fff3cd"];
+    sess [label="D3. Сесії PHP", shape=cylinder];
+    log  [label="D2. logs/visitors.txt", shape=cylinder];
+    subgraph cluster_db {
+      label="TB3: мережа backend (internal)"; style=dashed; color="#cc0000";
+      db [label="D1. MariaDB\nusers, blog, visitors", shape=cylinder];
+    }
+  }
+
+  attacker -> victim [label="F1. посилання/сторінка\nз payload"];
+  victim -> dom      [label="F2. дії в браузері"];
+  dom -> php         [label="F3. HTTP-запит: GET/POST,\nUser-Agent, Referer, cookie\nsecurity_level"];
+  php -> dom         [label="F4. HTML/JSON/XML\nвідповідь"];
+  php -> db          [label="F5. SQL (блог, відвідувачі)"];
+  db -> php          [label="F6. збережені записи"];
+  php -> log         [label="F7. запис у лог"];
+  php -> sess        [label="F8. PHPSESSID"];
+  attacker -> php    [label="F9. прямі запити\n(збережена XSS)", style=dashed];
+}

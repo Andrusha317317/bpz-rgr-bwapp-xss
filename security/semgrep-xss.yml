@@ -1,0 +1,76 @@
+rules:
+  - id: bwapp-xss-reflected-echo
+    languages: [php]
+    severity: ERROR
+    message: >-
+      Дані з HTTP-запиту потрапляють у вивід (echo/print) без HTML-кодування.
+      Можлива відбита XSS (CWE-79). Використайте xss_safe_html().
+    metadata:
+      cwe: "CWE-79"
+      category: security
+    mode: taint
+    pattern-sources:
+      - pattern: $_GET
+      - pattern: $_POST
+      - pattern: $_REQUEST
+      - pattern: $_COOKIE
+      - pattern: $_SERVER["PHP_SELF"]
+      - pattern: $_SERVER["HTTP_USER_AGENT"]
+      - pattern: $_SERVER["HTTP_REFERER"]
+      - pattern: $_SERVER["REQUEST_URI"]
+    pattern-sanitizers:
+      - pattern: htmlspecialchars(...)
+      - pattern: htmlentities(...)
+      - pattern: xss_safe_html(...)
+      - pattern: xss_safe_js(...)
+      - pattern: json_encode(...)
+      - pattern: urlencode(...)
+      - pattern: intval(...)
+    pattern-sinks:
+      - pattern: echo ...;
+      - pattern: print(...);
+
+  - id: bwapp-xss-stored-db-echo
+    languages: [php]
+    severity: ERROR
+    message: >-
+      Значення з бази даних виводиться без HTML-кодування.
+      Можлива збережена XSS (CWE-79). Використайте xss_safe_html().
+    metadata:
+      cwe: "CWE-79"
+      category: security
+    patterns:
+      - pattern-either:
+          - pattern: echo $ROW->$FIELD;
+          - pattern: echo $ROW[$FIELD];
+      - metavariable-regex:
+          metavariable: $ROW
+          regex: ^\$row$
+      - metavariable-regex:
+          metavariable: $FIELD
+          regex: (entry|user_agent|secret|genre|title|login)
+
+  - id: bwapp-js-eval-of-server-data
+    languages: [php]
+    severity: ERROR
+    message: >-
+      Серверні дані вставляються в JavaScript eval(). Кодування HTML тут не
+      допомагає, бо це JS-контекст (CWE-95 / CWE-79).
+    metadata:
+      cwe: "CWE-95"
+      category: security
+    pattern-regex: eval\(".*<\?php\s+echo
+
+  - id: bwapp-client-controlled-security-level
+    languages: [php]
+    severity: WARNING
+    message: >-
+      Рівень захисту береться з cookie, яку контролює клієнт. Атакувальник
+      може поставити security_level=0 і вимкнути фільтрацію (CWE-602).
+    metadata:
+      cwe: "CWE-602"
+      category: security
+    paths:
+      include:
+        - "xss_*.php"
+    pattern-regex: switch\s*\(\s*\$_COOKIE\["security_level"\]\s*\)
