@@ -22,43 +22,14 @@ include("selections.php");
 include("functions_external.php");
 include("connect_i.php");
 
-function xss($data)
-{
-
-    switch($_COOKIE["security_level"])
-    {
-
-        case "0" :
-
-            $data = no_check($data);
-            break;
-
-        case "1" :
-
-            $data = xss_check_4($data);
-            break;
-
-        case "2" :
-
-            $data = xss_check_3($data);
-            break;
-
-        default :
-
-            $data = no_check($data);
-            break;
-
-    }
-
-    return $data;
-
-}
+// Виправлення РГР: функцію «xss» з вибором фільтра за cookie security_level видалено,
+// вивід кодується через xss_safe_html() завжди.
 
 $ip_address = $_SERVER["REMOTE_ADDR"];
 $user_agent = $_SERVER["HTTP_USER_AGENT"];
 
 // Writes the entry into the database
-$sql = "INSERT INTO visitors (date, user_agent, ip_address) VALUES (now(), '" . xss(sqli_check_3($link, $user_agent)) . "', '" . $ip_address . "')";
+$sql = "INSERT INTO visitors (date, user_agent, ip_address) VALUES (now(), '" . sqli_check_3($link, $user_agent) . "', '" . $ip_address . "')";
 
 $recordset = $link->query($sql);
 
@@ -70,7 +41,7 @@ if(!$recordset)
 }
 
 // Writes the entry into a text file
-$line = "'" . date("y/m/d G.i:s", time()) . "', '" . $ip_address . "', '" . xss($user_agent) . "'" . "\r\n";     
+$line = "'" . date("y/m/d G.i:s", time()) . "', '" . $ip_address . "', '" . str_replace(array("\r", "\n"), "", $user_agent) . "'" . "\r\n";     
 
 $fp = fopen("logs/visitors.txt", "a");
 fputs($fp, $line, 200);
@@ -165,9 +136,9 @@ while($row = $recordset->fetch_object())
 ?>
         <tr height="40">
 
-            <td align="center"><?php echo $row->date; ?></td>
-            <td align="center"><?php echo $row->ip_address; ?></td>
-            <td><?php echo $row->user_agent; ?></td>
+            <td align="center"><?php echo xss_safe_html($row->date); ?></td>
+            <td align="center"><?php echo xss_safe_html($row->ip_address); ?></td>
+            <td><?php echo xss_safe_html($row->user_agent); ?></td>
 
         </tr>
 

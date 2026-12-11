@@ -17,10 +17,29 @@ bWAPP is licensed under a Creative Commons Attribution-NonCommercial-NoDerivativ
 */
 
 function no_check($data)
-{    
-   
+{
+
     return $data;
-        
+
+}
+
+// ---- Виправлення РГР (XSS) ----
+// Кодування для HTML-тексту та значень атрибутів у лапках.
+// Не залежить від cookie security_level, бо її контролює клієнт.
+function xss_safe_html($data)
+{
+
+    return htmlspecialchars((string)$data, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, "UTF-8");
+
+}
+
+// Кодування для вставки значення в JavaScript (результат - JS-рядок у лапках).
+// <, >, &, ' та " замінюються на \uXXXX, тому вийти з <script> чи з рядка не можна.
+function xss_safe_js($data)
+{
+
+    return json_encode((string)$data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE);
+
 }
 
 function email_check_1($data)

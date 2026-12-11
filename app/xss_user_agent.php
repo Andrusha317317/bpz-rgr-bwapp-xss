@@ -21,37 +21,8 @@ include("security_level_check.php");
 include("selections.php");
 include("functions_external.php");
 
-function xss($data)
-{
-
-    switch($_COOKIE["security_level"])
-    {
-
-        case "0" :
-
-            $data = no_check($data);
-            break;
-
-        case "1" :
-
-            $data = xss_check_4($data);
-            break;
-
-        case "2" :
-
-            $data = xss_check_3($data);
-            break;
-
-        default :
-
-            $data = no_check($data);
-            break;
-
-    }
-
-    return $data;
-
-}
+// Виправлення РГР: функцію «xss» з вибором фільтра за cookie security_level видалено,
+// вивід кодується через xss_safe_html() завжди.
 
 ?>
 <!DOCTYPE html>
@@ -117,7 +88,7 @@ function xss($data)
 
         $user_agent = $_SERVER["HTTP_USER_AGENT"];
 
-        echo "<p>Your User-Agent: <i>" . xss($user_agent) . "</i></p>";
+        echo "<p>Your User-Agent: <i>" . xss_safe_html($user_agent) . "</i></p>";
 
     }
 

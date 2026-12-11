@@ -21,37 +21,8 @@ include("security_level_check.php");
 include("functions_external.php");
 include("selections.php");
 
-function xss($data)
-{
-         
-    switch($_COOKIE["security_level"])
-    {
-        
-        case "0" : 
-            
-            $data = no_check($data);            
-            break;
-        
-        case "1" :
-            
-            $data = xss_check_4($data);
-            break;
-        
-        case "2" :            
-                       
-            $data = xss_check_3($data);            
-            break;
-        
-        default : 
-            
-            $data = no_check($data);            
-            break;   
-
-    }       
-
-    return $data;
-
-}
+// Виправлення РГР: функцію «xss» з вибором фільтра за cookie security_level видалено,
+// вивід кодується через xss_safe_html() завжди.
 
 ?>
 <!DOCTYPE html>
@@ -110,7 +81,7 @@ function xss($data)
 
     <p>Enter your first and last name:</p>
 
-    <form action="<?php echo xss(($_SERVER["PHP_SELF"]));?>" method="GET">
+    <form action="<?php echo xss_safe_html($_SERVER["SCRIPT_NAME"]);?>" method="GET">
 
         <p><label for="firstname">First name:</label><br />
         <input type="text" id="firstname" name="firstname"></p>
@@ -141,7 +112,7 @@ function xss($data)
         else            
         { 
 
-            echo "Welcome " . xss($firstname) . " " . xss($lastname);   
+            echo "Welcome " . xss_safe_html($firstname) . " " . xss_safe_html($lastname);   
 
         }
 

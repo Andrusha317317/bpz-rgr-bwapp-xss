@@ -26,39 +26,14 @@ $entry = "";
 $owner = "";
 $message = "";
 
+// Виправлення РГР: тут потрібне лише SQL-екранування, рівень з cookie не використовується.
+// Від XSS захищає кодування при виводі (xss_safe_html нижче).
 function xss($data)
 {
-    
+
     include("connect_i.php");
 
-    switch($_COOKIE["security_level"])
-    {
-
-        case "0" : 
-
-            $data = sqli_check_3($link, $data);
-            break;
-
-        case "1" :
-
-            $data = sqli_check_3($link, $data);
-            // $data = xss_check_4($data);
-            break;
-
-        case "2" :
-
-            $data = sqli_check_3($link, $data);
-            // $data = xss_check_3($data);
-            break;
-
-        default :
-
-            $data = sqli_check_3($link, $data);
-            break;
-
-    }
-
-    return $data;
+    return sqli_check_3($link, $data);
 
 }
 
@@ -296,9 +271,9 @@ while($row = $recordset->fetch_object())
         <tr height="40">
 
             <td align="center"><?php echo $row->id; ?></td>
-            <td><?php echo $row->owner; ?></td>
+            <td><?php echo xss_safe_html($row->owner); ?></td>
             <td><?php echo $row->date; ?></td>
-            <td><?php echo xss_check_3($row->entry); ?></td>
+            <td><?php echo xss_safe_html($row->entry); ?></td>
 
         </tr>
 
@@ -315,9 +290,9 @@ while($row = $recordset->fetch_object())
         <tr height="40">
 
             <td align="center"><?php echo $row->id; ?></td>
-            <td><?php echo $row->owner; ?></td>
+            <td><?php echo xss_safe_html($row->owner); ?></td>
             <td><?php echo $row->date; ?></td>
-            <td><?php echo xss_check_4($row->entry); ?></td>
+            <td><?php echo xss_safe_html($row->entry); ?></td>
 
         </tr>
 
@@ -333,9 +308,9 @@ while($row = $recordset->fetch_object())
         <tr height="40">
 
             <td align="center"><?php echo $row->id; ?></td>
-            <td><?php echo $row->owner; ?></td>
+            <td><?php echo xss_safe_html($row->owner); ?></td>
             <td><?php echo $row->date; ?></td>
-            <td><?php echo $row->entry; ?></td>
+            <td><?php echo xss_safe_html($row->entry); ?></td>
 
         </tr>
 

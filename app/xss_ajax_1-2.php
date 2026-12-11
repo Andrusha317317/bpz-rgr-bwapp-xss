@@ -20,37 +20,8 @@ include("security.php");
 include("security_level_check.php");
 include("functions_external.php");
 
-function xss($data)
-{
-         
-    switch($_COOKIE["security_level"])
-    {
-        
-        case "0" :
-            
-            $data = no_check($data);            
-            break;
-        
-        case "1" :
-            
-            $data = xss_check_4($data);
-            break;
-        
-        case "2" : 
-                       
-            $data = xss_check_3($data);            
-            break;
-        
-        default :
-            
-            $data = no_check($data);            
-            break;   
-
-    }       
-
-    return $data;
-
-}
+// Виправлення РГР: функцію «xss» з вибором фільтра за cookie security_level видалено,
+// вивід кодується через xss_safe_html() завжди.
 
 if(isset($_GET["title"]))
 {
@@ -76,7 +47,7 @@ if(isset($_GET["title"]))
     else if(trim($title) == "")
         echo "HINT: our master really loves Marvel movies :)";
     else
-        echo xss($title) . "??? Sorry, we don't have that movie :(";
+        echo xss_safe_html($title) . "??? Sorry, we don't have that movie :(";
 
     // Closes the <response> element
     echo "</response>";

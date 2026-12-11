@@ -73,7 +73,7 @@ function handleServerResponse()
             // Gets the text message, which is in the first child of the document element
             result = xmlDocumentElement.firstChild.data;
             // Displays the data received from the server
-            document.getElementById("result").innerHTML = result;
+            document.getElementById("result").textContent = result; // виправлення РГР: без innerHTML
             // Restart sequence
             setTimeout("process()", 1000);
         } 

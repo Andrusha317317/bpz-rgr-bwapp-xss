@@ -91,6 +91,8 @@ if(isset($_POST["form_security_level"]) && isset($_POST["security_level"]))
 if(isset($_COOKIE["security_level"]))
 {
 
+    // Тріаж РГР: тут рівень лише показується в інтерфейсі, на кодування виводу не впливає.
+    // nosemgrep: security.bwapp-client-controlled-security-level
     switch($_COOKIE["security_level"])
     {
         
@@ -130,32 +132,8 @@ else
     
 } 
 
-function xss($data)
-{
-         
-    switch($_COOKIE["security_level"])
-    {
-        
-        case "0" : 
-            
-            $data = no_check($data);            
-            break;
-         
-        case "1" :
-            
-            $data = xss_check_3($data);
-            break;    
-        
-        default : 
-            
-            $data = no_check($data);            
-            break;  
-
-    }       
-
-    return $data;
-
-}
+// Виправлення РГР: функцію «xss» з вибором фільтра за cookie security_level видалено,
+// вивід кодується через xss_safe_html() завжди.
 
 ?>
 <!DOCTYPE html>
@@ -215,21 +193,10 @@ function xss($data)
     <p>The current date on your computer is:</p>
     <?php
 
-    if(isset($_GET["date"]))
-    {    
-
-        if($_COOKIE["security_level"] == "2")
-        {
-
-            if($_GET["date"] != "Date()")
-            { 
-
-                echo "<p><font color=\"red\">Invalid input detected!</font></p>";        
-
-            }
-
-            else
-            {
+    // Виправлення РГР: параметр date більше не потрапляє в eval().
+    // Приймається лише одне дозволене значення "Date()" незалежно від рівня захисту.
+    if(isset($_GET["date"]) && $_GET["date"] === "Date()")
+    {
 
     ?>
 
@@ -237,42 +204,20 @@ function xss($data)
 
     <script>
 
-    eval("document.write(<?php echo xss($_GET["date"])?>)");
+    document.write(Date());
 
     </script>
 
     </p>
 
     <?php
-
-            }    
-
-        }
-
-        else
-        {
-
-    ?>
-
-    <p>
-
-    <script>
-
-    eval("document.write(<?php echo xss($_GET["date"])?>)");
-
-    </script>
-
-    </p>
-    <?php
-
-        }
 
     }
 
     else
     {
 
-        echo "<p><font color=\"red\">Invalid input detected!</font></p>"; 
+        echo "<p><font color=\"red\">Invalid input detected!</font></p>";
 
     }
 

@@ -37,7 +37,7 @@ include("selections.php");
 
 <!--<script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>-->
 <script src="js/html5.js"></script>
-<script src="js/jquery-1.4.4.min.js"></script>
+<script src="js/jquery-3.7.1.min.js"></script>
 
 <title>bWAPP - SQL Injection</title>
 
