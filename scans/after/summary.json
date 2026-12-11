@@ -1,0 +1,40 @@
+{
+  "semgrep_total": 279,
+  "semgrep_in_scope": 31,
+  "semgrep_by_rule_in_scope": {
+    "echoed-request": 12,
+    "bwapp-xss-reflected-echo": 7,
+    "bwapp-client-controlled-security-level": 5,
+    "tainted-sql-string": 3,
+    "insecure-document-method": 1,
+    "insecure-innerhtml": 1,
+    "eval-detected": 1,
+    "weak-crypto": 1
+  },
+  "semgrep_by_file_in_scope": {
+    "app/xss_href-2.php": 5,
+    "app/xss_login.php": 4,
+    "app/xss_stored_3.php": 4,
+    "app/xss_ajax_2-2.php": 3,
+    "app/xss_href-3.php": 3,
+    "app/js/html5.js": 2,
+    "app/xss_back_button.php": 2,
+    "app/js/json2.js": 1,
+    "app/xss_ajax_1-2.php": 1,
+    "app/xss_get.php": 1,
+    "app/xss_json.php": 1,
+    "app/xss_php_self.php": 1,
+    "app/xss_post.php": 1,
+    "app/xss_stored_1.php": 1,
+    "app/xss_stored_2.php": 1
+  },
+  "retire_vulnerable_libs": [],
+  "gitleaks_total": 1,
+  "gitleaks": [
+    {
+      "file": "app/top_security.php",
+      "line": 25,
+      "rule": "generic-api-key"
+    }
+  ]
+}

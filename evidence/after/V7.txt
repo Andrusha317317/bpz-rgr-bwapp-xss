@@ -1,0 +1,8 @@
+# V7 — Stored XSS через User-Agent — xss_stored_4.php
+Cookie: security_level=0; PHPSESSID=<сесія bee>
+Запит: GET /xss_stored_4.php
+Заголовки: {"User-Agent": "<img src=x onerror=alert('V7_UA')>"}
+HTTP 200
+Фрагмент відповіді: (payload у відповіді в сирому вигляді НЕ знайдено)
+Payload у відповіді без кодування: НІ
+alert() у браузері: НІ

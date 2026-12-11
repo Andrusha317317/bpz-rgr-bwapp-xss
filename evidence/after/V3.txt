@@ -1,0 +1,7 @@
+# V3 — Reflected XSS (PHP_SELF) — xss_php_self.php
+Cookie: security_level=0; PHPSESSID=<сесія bee>
+Запит: GET /xss_php_self.php/%22%3E%3Cscript%3Ealert(%27V3%27)%3C/script%3E
+HTTP 200
+Фрагмент відповіді: (payload у відповіді в сирому вигляді НЕ знайдено)
+Payload у відповіді без кодування: НІ
+alert() у браузері: НІ

@@ -1,0 +1,8 @@
+# V6 — Stored XSS (блог) — xss_stored_1.php
+Cookie: security_level=1; PHPSESSID=<сесія bee>
+Запит: POST /xss_stored_1.php
+Тіло: {"entry": "<script>alert(document.domain)</script>", "blog": "submit", "entry_add": ""}
+HTTP 200
+Фрагмент відповіді: (payload у відповіді в сирому вигляді НЕ знайдено)
+Payload у відповіді без кодування: НІ
+alert() у браузері: НІ

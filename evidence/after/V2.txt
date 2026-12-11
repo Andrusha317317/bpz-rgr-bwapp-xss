@@ -1,0 +1,8 @@
+# V2 — Reflected XSS (POST) — xss_post.php
+Cookie: security_level=1; PHPSESSID=<сесія bee>
+Запит: POST /xss_post.php
+Тіло: {"firstname": "<img src=x onerror=alert(document.cookie)>", "lastname": "x", "form": "submit"}
+HTTP 200
+Фрагмент відповіді: (payload у відповіді в сирому вигляді НЕ знайдено)
+Payload у відповіді без кодування: НІ
+alert() у браузері: НІ

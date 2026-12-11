@@ -1,0 +1,7 @@
+# V4 — Reflected/DOM XSS у JSON (обхід рівня high) — xss_json.php
+Cookie: security_level=2; PHPSESSID=<сесія bee>
+Запит: GET /xss_json.php?title=%5Cu003cimg+src%3Dx+onerror%3Dalert%28document.cookie%29%5Cu003e&action=search
+HTTP 200
+Фрагмент відповіді: (payload у відповіді в сирому вигляді НЕ знайдено)
+Payload у відповіді без кодування: НІ
+alert() у браузері: НІ
