@@ -1,0 +1,41 @@
+name: xss-regression
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Запуск стенду (docker compose)
+        run: |
+          docker compose up -d --build
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8080/login.php >/dev/null && break; sleep 2; done
+          curl -s "http://127.0.0.1:8080/install.php?install=yes" | grep -q "installed"
+
+      - name: Залежності тестів
+        run: |
+          pip install -r requirements-test.txt
+          echo "CHROME=$(which google-chrome)" >> "$GITHUB_ENV"
+
+      - name: Регресійні тести
+        run: python -m pytest -v
+
+      - name: SAST-перевірка власними правилами (XSS)
+        run: |
+          pip install semgrep
+          semgrep scan --metrics=off --config security/semgrep-xss.yml --error \
+            app/xss_get.php app/xss_post.php app/xss_php_self.php app/xss_json.php \
+            app/xss_eval.php app/xss_stored_1.php app/xss_stored_4.php \
+            app/xss_referer.php app/xss_user_agent.php app/xss_custom_header.php app/xss_ajax_1-2.php
+
+      - name: Логи при помилці
+        if: failure()
+        run: docker compose logs

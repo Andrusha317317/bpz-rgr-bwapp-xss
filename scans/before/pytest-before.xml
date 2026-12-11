@@ -1,0 +1,956 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="44" skipped="0" tests="83" time="15.481" timestamp="2026-12-11T15:21:37.193150+01:00" hostname="vm"><testcase classname="tests.test_xss_regression" name="test_v1_reflected_get[&lt;script&gt;alert(1)&lt;/script&gt;-0]" time="0.013"><failure message="AssertionError: payload повернувся без кодування&#10;assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:&#10;      Welcome &lt;script&gt;alert(1)&lt;/script&gt; x&#10;    &lt;/div&gt;&#10;        &#10;    &lt;div id=&quot;side&quot;&gt;    &#10;        ...&#10;  &#10;  ...Full output truncated (61 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '0', payload = '&lt;script&gt;alert(1)&lt;/script&gt;'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", [SCRIPT, IMG, "\"&gt;&lt;svg onload=alert(1)&gt;"])
+    def test_v1_reflected_get(base, session_for, level, payload):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_get.php", params={"firstname": payload, "lastname": "x", "form": "submit"})
+        assert r.status_code == 200
+&gt;       assert_encoded(r.text, payload)
+
+tests/test_xss_regression.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+body = '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    \n&lt;head&gt;\n        \n&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;\...mit" name="form_bug" value="submit"&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;'
+payload = '&lt;script&gt;alert(1)&lt;/script&gt;'
+
+    def assert_encoded(body: str, payload: str):
+&gt;       assert payload not in body, "payload повернувся без кодування"
+E       AssertionError: payload повернувся без кодування
+E       assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:
+E             Welcome &lt;script&gt;alert(1)&lt;/script&gt; x
+E           &lt;/div&gt;
+E               
+E           &lt;div id="side"&gt;    
+E               ...
+E         
+E         ...Full output truncated (61 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:30: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v1_reflected_get[&lt;script&gt;alert(1)&lt;/script&gt;-1]" time="0.007"><failure message="AssertionError: payload повернувся без кодування&#10;assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:&#10;      Welcome &lt;script&gt;alert(1)&lt;/script&gt; x&#10;    &lt;/div&gt;&#10;        &#10;    &lt;div id=&quot;side&quot;&gt;    &#10;        ...&#10;  &#10;  ...Full output truncated (61 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '1', payload = '&lt;script&gt;alert(1)&lt;/script&gt;'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", [SCRIPT, IMG, "\"&gt;&lt;svg onload=alert(1)&gt;"])
+    def test_v1_reflected_get(base, session_for, level, payload):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_get.php", params={"firstname": payload, "lastname": "x", "form": "submit"})
+        assert r.status_code == 200
+&gt;       assert_encoded(r.text, payload)
+
+tests/test_xss_regression.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+body = '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    \n&lt;head&gt;\n        \n&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;\...mit" name="form_bug" value="submit"&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;'
+payload = '&lt;script&gt;alert(1)&lt;/script&gt;'
+
+    def assert_encoded(body: str, payload: str):
+&gt;       assert payload not in body, "payload повернувся без кодування"
+E       AssertionError: payload повернувся без кодування
+E       assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:
+E             Welcome &lt;script&gt;alert(1)&lt;/script&gt; x
+E           &lt;/div&gt;
+E               
+E           &lt;div id="side"&gt;    
+E               ...
+E         
+E         ...Full output truncated (61 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:30: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v1_reflected_get[&lt;script&gt;alert(1)&lt;/script&gt;-2]" time="0.007" /><testcase classname="tests.test_xss_regression" name="test_v1_reflected_get[&lt;img src=x onerror=alert(1)&gt;-0]" time="0.006"><failure message="AssertionError: payload повернувся без кодування&#10;assert '&lt;img src=x ...or=alert(1)&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  '&lt;img src=x onerror=alert(1)&gt;' is contained here:&#10;      Welcome &lt;img src=x onerror=alert(1)&gt; x&#10;    &lt;/div&gt;&#10;        &#10;    &lt;div id=&quot;side&quot;&gt;    &#10;        ...&#10;  &#10;  ...Full output truncated (61 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '0', payload = '&lt;img src=x onerror=alert(1)&gt;'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", [SCRIPT, IMG, "\"&gt;&lt;svg onload=alert(1)&gt;"])
+    def test_v1_reflected_get(base, session_for, level, payload):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_get.php", params={"firstname": payload, "lastname": "x", "form": "submit"})
+        assert r.status_code == 200
+&gt;       assert_encoded(r.text, payload)
+
+tests/test_xss_regression.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+body = '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    \n&lt;head&gt;\n        \n&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;\...mit" name="form_bug" value="submit"&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;'
+payload = '&lt;img src=x onerror=alert(1)&gt;'
+
+    def assert_encoded(body: str, payload: str):
+&gt;       assert payload not in body, "payload повернувся без кодування"
+E       AssertionError: payload повернувся без кодування
+E       assert '&lt;img src=x ...or=alert(1)&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         '&lt;img src=x onerror=alert(1)&gt;' is contained here:
+E             Welcome &lt;img src=x onerror=alert(1)&gt; x
+E           &lt;/div&gt;
+E               
+E           &lt;div id="side"&gt;    
+E               ...
+E         
+E         ...Full output truncated (61 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:30: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v1_reflected_get[&lt;img src=x onerror=alert(1)&gt;-1]" time="0.006"><failure message="AssertionError: payload повернувся без кодування&#10;assert '&lt;img src=x ...or=alert(1)&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  '&lt;img src=x onerror=alert(1)&gt;' is contained here:&#10;      Welcome &lt;img src=x onerror=alert(1)&gt; x&#10;    &lt;/div&gt;&#10;        &#10;    &lt;div id=&quot;side&quot;&gt;    &#10;        ...&#10;  &#10;  ...Full output truncated (61 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '1', payload = '&lt;img src=x onerror=alert(1)&gt;'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", [SCRIPT, IMG, "\"&gt;&lt;svg onload=alert(1)&gt;"])
+    def test_v1_reflected_get(base, session_for, level, payload):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_get.php", params={"firstname": payload, "lastname": "x", "form": "submit"})
+        assert r.status_code == 200
+&gt;       assert_encoded(r.text, payload)
+
+tests/test_xss_regression.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+body = '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    \n&lt;head&gt;\n        \n&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;\...mit" name="form_bug" value="submit"&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;'
+payload = '&lt;img src=x onerror=alert(1)&gt;'
+
+    def assert_encoded(body: str, payload: str):
+&gt;       assert payload not in body, "payload повернувся без кодування"
+E       AssertionError: payload повернувся без кодування
+E       assert '&lt;img src=x ...or=alert(1)&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         '&lt;img src=x onerror=alert(1)&gt;' is contained here:
+E             Welcome &lt;img src=x onerror=alert(1)&gt; x
+E           &lt;/div&gt;
+E               
+E           &lt;div id="side"&gt;    
+E               ...
+E         
+E         ...Full output truncated (61 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:30: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v1_reflected_get[&lt;img src=x onerror=alert(1)&gt;-2]" time="0.007" /><testcase classname="tests.test_xss_regression" name="test_v1_reflected_get[&quot;&gt;&lt;svg onload=alert(1)&gt;-0]" time="0.006"><failure message="AssertionError: payload повернувся без кодування&#10;assert '&quot;&gt;&lt;svg onload=alert(1)&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  '&quot;&gt;&lt;svg onload=alert(1)&gt;' is contained here:&#10;      Welcome &quot;&gt;&lt;svg onload=alert(1)&gt; x&#10;    &lt;/div&gt;&#10;        &#10;    &lt;div id=&quot;side&quot;&gt;    &#10;        ...&#10;  &#10;  ...Full output truncated (61 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '0', payload = '"&gt;&lt;svg onload=alert(1)&gt;'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", [SCRIPT, IMG, "\"&gt;&lt;svg onload=alert(1)&gt;"])
+    def test_v1_reflected_get(base, session_for, level, payload):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_get.php", params={"firstname": payload, "lastname": "x", "form": "submit"})
+        assert r.status_code == 200
+&gt;       assert_encoded(r.text, payload)
+
+tests/test_xss_regression.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+body = '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    \n&lt;head&gt;\n        \n&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;\...mit" name="form_bug" value="submit"&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;'
+payload = '"&gt;&lt;svg onload=alert(1)&gt;'
+
+    def assert_encoded(body: str, payload: str):
+&gt;       assert payload not in body, "payload повернувся без кодування"
+E       AssertionError: payload повернувся без кодування
+E       assert '"&gt;&lt;svg onload=alert(1)&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         '"&gt;&lt;svg onload=alert(1)&gt;' is contained here:
+E             Welcome "&gt;&lt;svg onload=alert(1)&gt; x
+E           &lt;/div&gt;
+E               
+E           &lt;div id="side"&gt;    
+E               ...
+E         
+E         ...Full output truncated (61 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:30: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v1_reflected_get[&quot;&gt;&lt;svg onload=alert(1)&gt;-1]" time="0.006"><failure message="AssertionError: payload повернувся без кодування&#10;assert '&quot;&gt;&lt;svg onload=alert(1)&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  '&quot;&gt;&lt;svg onload=alert(1)&gt;' is contained here:&#10;     Welcome \&quot;&gt;&lt;svg onload=alert(1)&gt; x&#10;    &lt;/div&gt;&#10;        &#10;    &lt;div id=&quot;side&quot;&gt;    &#10;        ...&#10;  &#10;  ...Full output truncated (61 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '1', payload = '"&gt;&lt;svg onload=alert(1)&gt;'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", [SCRIPT, IMG, "\"&gt;&lt;svg onload=alert(1)&gt;"])
+    def test_v1_reflected_get(base, session_for, level, payload):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_get.php", params={"firstname": payload, "lastname": "x", "form": "submit"})
+        assert r.status_code == 200
+&gt;       assert_encoded(r.text, payload)
+
+tests/test_xss_regression.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+body = '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    \n&lt;head&gt;\n        \n&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;\...mit" name="form_bug" value="submit"&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;'
+payload = '"&gt;&lt;svg onload=alert(1)&gt;'
+
+    def assert_encoded(body: str, payload: str):
+&gt;       assert payload not in body, "payload повернувся без кодування"
+E       AssertionError: payload повернувся без кодування
+E       assert '"&gt;&lt;svg onload=alert(1)&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         '"&gt;&lt;svg onload=alert(1)&gt;' is contained here:
+E            Welcome \"&gt;&lt;svg onload=alert(1)&gt; x
+E           &lt;/div&gt;
+E               
+E           &lt;div id="side"&gt;    
+E               ...
+E         
+E         ...Full output truncated (61 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:30: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v1_reflected_get[&quot;&gt;&lt;svg onload=alert(1)&gt;-2]" time="0.006" /><testcase classname="tests.test_xss_regression" name="test_v2_reflected_post[&lt;script&gt;alert(1)&lt;/script&gt;-0]" time="0.007"><failure message="AssertionError: payload повернувся без кодування&#10;assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:&#10;      Welcome &lt;script&gt;alert(1)&lt;/script&gt; x&#10;    &lt;/div&gt;&#10;        &#10;    &lt;div id=&quot;side&quot;&gt;    &#10;        ...&#10;  &#10;  ...Full output truncated (61 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '0', payload = '&lt;script&gt;alert(1)&lt;/script&gt;'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", [SCRIPT, IMG])
+    def test_v2_reflected_post(base, session_for, level, payload):
+        s = session_for(level)
+        r = s.post(f"{base}/xss_post.php", data={"firstname": payload, "lastname": "x", "form": "submit"})
+        assert r.status_code == 200
+&gt;       assert_encoded(r.text, payload)
+
+tests/test_xss_regression.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+body = '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    \n&lt;head&gt;\n        \n&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;\...mit" name="form_bug" value="submit"&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;'
+payload = '&lt;script&gt;alert(1)&lt;/script&gt;'
+
+    def assert_encoded(body: str, payload: str):
+&gt;       assert payload not in body, "payload повернувся без кодування"
+E       AssertionError: payload повернувся без кодування
+E       assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:
+E             Welcome &lt;script&gt;alert(1)&lt;/script&gt; x
+E           &lt;/div&gt;
+E               
+E           &lt;div id="side"&gt;    
+E               ...
+E         
+E         ...Full output truncated (61 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:30: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v2_reflected_post[&lt;script&gt;alert(1)&lt;/script&gt;-1]" time="0.006"><failure message="AssertionError: payload повернувся без кодування&#10;assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:&#10;      Welcome &lt;script&gt;alert(1)&lt;/script&gt; x&#10;    &lt;/div&gt;&#10;        &#10;    &lt;div id=&quot;side&quot;&gt;    &#10;        ...&#10;  &#10;  ...Full output truncated (61 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '1', payload = '&lt;script&gt;alert(1)&lt;/script&gt;'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", [SCRIPT, IMG])
+    def test_v2_reflected_post(base, session_for, level, payload):
+        s = session_for(level)
+        r = s.post(f"{base}/xss_post.php", data={"firstname": payload, "lastname": "x", "form": "submit"})
+        assert r.status_code == 200
+&gt;       assert_encoded(r.text, payload)
+
+tests/test_xss_regression.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+body = '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    \n&lt;head&gt;\n        \n&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;\...mit" name="form_bug" value="submit"&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;'
+payload = '&lt;script&gt;alert(1)&lt;/script&gt;'
+
+    def assert_encoded(body: str, payload: str):
+&gt;       assert payload not in body, "payload повернувся без кодування"
+E       AssertionError: payload повернувся без кодування
+E       assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:
+E             Welcome &lt;script&gt;alert(1)&lt;/script&gt; x
+E           &lt;/div&gt;
+E               
+E           &lt;div id="side"&gt;    
+E               ...
+E         
+E         ...Full output truncated (61 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:30: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v2_reflected_post[&lt;script&gt;alert(1)&lt;/script&gt;-2]" time="0.006" /><testcase classname="tests.test_xss_regression" name="test_v2_reflected_post[&lt;img src=x onerror=alert(1)&gt;-0]" time="0.006"><failure message="AssertionError: payload повернувся без кодування&#10;assert '&lt;img src=x ...or=alert(1)&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  '&lt;img src=x onerror=alert(1)&gt;' is contained here:&#10;      Welcome &lt;img src=x onerror=alert(1)&gt; x&#10;    &lt;/div&gt;&#10;        &#10;    &lt;div id=&quot;side&quot;&gt;    &#10;        ...&#10;  &#10;  ...Full output truncated (61 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '0', payload = '&lt;img src=x onerror=alert(1)&gt;'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", [SCRIPT, IMG])
+    def test_v2_reflected_post(base, session_for, level, payload):
+        s = session_for(level)
+        r = s.post(f"{base}/xss_post.php", data={"firstname": payload, "lastname": "x", "form": "submit"})
+        assert r.status_code == 200
+&gt;       assert_encoded(r.text, payload)
+
+tests/test_xss_regression.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+body = '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    \n&lt;head&gt;\n        \n&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;\...mit" name="form_bug" value="submit"&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;'
+payload = '&lt;img src=x onerror=alert(1)&gt;'
+
+    def assert_encoded(body: str, payload: str):
+&gt;       assert payload not in body, "payload повернувся без кодування"
+E       AssertionError: payload повернувся без кодування
+E       assert '&lt;img src=x ...or=alert(1)&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         '&lt;img src=x onerror=alert(1)&gt;' is contained here:
+E             Welcome &lt;img src=x onerror=alert(1)&gt; x
+E           &lt;/div&gt;
+E               
+E           &lt;div id="side"&gt;    
+E               ...
+E         
+E         ...Full output truncated (61 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:30: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v2_reflected_post[&lt;img src=x onerror=alert(1)&gt;-1]" time="0.007"><failure message="AssertionError: payload повернувся без кодування&#10;assert '&lt;img src=x ...or=alert(1)&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  '&lt;img src=x onerror=alert(1)&gt;' is contained here:&#10;      Welcome &lt;img src=x onerror=alert(1)&gt; x&#10;    &lt;/div&gt;&#10;        &#10;    &lt;div id=&quot;side&quot;&gt;    &#10;        ...&#10;  &#10;  ...Full output truncated (61 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '1', payload = '&lt;img src=x onerror=alert(1)&gt;'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", [SCRIPT, IMG])
+    def test_v2_reflected_post(base, session_for, level, payload):
+        s = session_for(level)
+        r = s.post(f"{base}/xss_post.php", data={"firstname": payload, "lastname": "x", "form": "submit"})
+        assert r.status_code == 200
+&gt;       assert_encoded(r.text, payload)
+
+tests/test_xss_regression.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+body = '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    \n&lt;head&gt;\n        \n&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;\...mit" name="form_bug" value="submit"&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;'
+payload = '&lt;img src=x onerror=alert(1)&gt;'
+
+    def assert_encoded(body: str, payload: str):
+&gt;       assert payload not in body, "payload повернувся без кодування"
+E       AssertionError: payload повернувся без кодування
+E       assert '&lt;img src=x ...or=alert(1)&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         '&lt;img src=x onerror=alert(1)&gt;' is contained here:
+E             Welcome &lt;img src=x onerror=alert(1)&gt; x
+E           &lt;/div&gt;
+E               
+E           &lt;div id="side"&gt;    
+E               ...
+E         
+E         ...Full output truncated (61 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:30: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v2_reflected_post[&lt;img src=x onerror=alert(1)&gt;-2]" time="0.005" /><testcase classname="tests.test_xss_regression" name="test_v3_php_self[0]" time="0.007"><failure message="assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:&#10;    elf.php/&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt;&quot; method=&quot;GET&quot;&gt;&#10;    &#10;            &lt;p&gt;&lt;label for=&quot;firstname&quot;&gt;First name:&lt;/label&gt;&lt;br /&gt;&#10;            &lt;input type=&quot;text&quot; id=&quot;firstname&quot; name=&quot;firstname&quot;&gt;&lt;/p&gt;&#10;    ...&#10;  &#10;  ...Full output truncated (74 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '0'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    def test_v3_php_self(base, session_for, level):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_php_self.php/%22%3E%3Cscript%3Ealert(1)%3C/script%3E")
+        assert r.status_code == 200
+&gt;       assert "&lt;script&gt;alert(1)&lt;/script&gt;" not in r.text
+E       assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:
+E           elf.php/"&gt;&lt;script&gt;alert(1)&lt;/script&gt;" method="GET"&gt;
+E           
+E                   &lt;p&gt;&lt;label for="firstname"&gt;First name:&lt;/label&gt;&lt;br /&gt;
+E                   &lt;input type="text" id="firstname" name="firstname"&gt;&lt;/p&gt;
+E           ...
+E         
+E         ...Full output truncated (74 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:60: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v3_php_self[1]" time="0.006"><failure message="assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:&#10;    lf.php/\&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt;&quot; method=&quot;GET&quot;&gt;&#10;    &#10;            &lt;p&gt;&lt;label for=&quot;firstname&quot;&gt;First name:&lt;/label&gt;&lt;br /&gt;&#10;            &lt;input type=&quot;text&quot; id=&quot;firstname&quot; name=&quot;firstname&quot;&gt;&lt;/p&gt;&#10;    ...&#10;  &#10;  ...Full output truncated (74 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '1'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    def test_v3_php_self(base, session_for, level):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_php_self.php/%22%3E%3Cscript%3Ealert(1)%3C/script%3E")
+        assert r.status_code == 200
+&gt;       assert "&lt;script&gt;alert(1)&lt;/script&gt;" not in r.text
+E       assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:
+E           lf.php/\"&gt;&lt;script&gt;alert(1)&lt;/script&gt;" method="GET"&gt;
+E           
+E                   &lt;p&gt;&lt;label for="firstname"&gt;First name:&lt;/label&gt;&lt;br /&gt;
+E                   &lt;input type="text" id="firstname" name="firstname"&gt;&lt;/p&gt;
+E           ...
+E         
+E         ...Full output truncated (74 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:60: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v3_php_self[2]" time="0.004"><failure message="assert None&#10; +  where None = &lt;function search at 0x7f5e80eb8900&gt;('&lt;form action=&quot;/xss_php_self\\.php&quot; method=&quot;GET&quot;&gt;', '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    \n&lt;head&gt;\n        \n&lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;&gt;\...mit&quot; name=&quot;form_bug&quot; value=&quot;submit&quot;&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;')&#10; +    where &lt;function search at 0x7f5e80eb8900&gt; = re.search&#10; +    and   '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    \n&lt;head&gt;\n        \n&lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;&gt;\...mit&quot; name=&quot;form_bug&quot; value=&quot;submit&quot;&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;' = &lt;Response [200]&gt;.text">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '2'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    def test_v3_php_self(base, session_for, level):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_php_self.php/%22%3E%3Cscript%3Ealert(1)%3C/script%3E")
+        assert r.status_code == 200
+        assert "&lt;script&gt;alert(1)&lt;/script&gt;" not in r.text
+        # action форми береться з SCRIPT_NAME, а не з PATH_INFO
+&gt;       assert re.search(r'&lt;form action="/xss_php_self\.php" method="GET"&gt;', r.text)
+E       assert None
+E        +  where None = &lt;function search at 0x7f5e80eb8900&gt;('&lt;form action="/xss_php_self\\.php" method="GET"&gt;', '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    \n&lt;head&gt;\n        \n&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;\...mit" name="form_bug" value="submit"&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;')
+E        +    where &lt;function search at 0x7f5e80eb8900&gt; = re.search
+E        +    and   '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    \n&lt;head&gt;\n        \n&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;\...mit" name="form_bug" value="submit"&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;' = &lt;Response [200]&gt;.text
+
+tests/test_xss_regression.py:62: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v4_json_server_side[';alert(1);//-0]" time="0.005" /><testcase classname="tests.test_xss_regression" name="test_v4_json_server_side[';alert(1);//-1]" time="0.005" /><testcase classname="tests.test_xss_regression" name="test_v4_json_server_side[';alert(1);//-2]" time="0.006" /><testcase classname="tests.test_xss_regression" name="test_v4_json_server_side[&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;-0]" time="0.005" /><testcase classname="tests.test_xss_regression" name="test_v4_json_server_side[&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;-1]" time="0.005" /><testcase classname="tests.test_xss_regression" name="test_v4_json_server_side[&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;-2]" time="0.005" /><testcase classname="tests.test_xss_regression" name="test_v4_json_server_side[\\u003cimg src=x onerror=alert(1)\\u003e-0]" time="0.005" /><testcase classname="tests.test_xss_regression" name="test_v4_json_server_side[\\u003cimg src=x onerror=alert(1)\\u003e-1]" time="0.005" /><testcase classname="tests.test_xss_regression" name="test_v4_json_server_side[\\u003cimg src=x onerror=alert(1)\\u003e-2]" time="0.005" /><testcase classname="tests.test_xss_regression" name="test_v4_json_server_side[&quot;}]}';alert(1);//-0]" time="0.004" /><testcase classname="tests.test_xss_regression" name="test_v4_json_server_side[&quot;}]}';alert(1);//-1]" time="0.004" /><testcase classname="tests.test_xss_regression" name="test_v4_json_server_side[&quot;}]}';alert(1);//-2]" time="0.004" /><testcase classname="tests.test_xss_regression" name="test_v4_json_in_browser[';alert(1);//-0]" time="1.176"><failure message="AssertionError: assert ['1'] == []&#10;  &#10;  Left contains one more item: '1'&#10;  Use -v to get more diff">base = 'http://127.0.0.1:8081'
+open_page = &lt;function open_page.&lt;locals&gt;._open at 0x7f5e7f2499e0&gt;, level = '0'
+payload = "';alert(1);//"
+
+    @pytest.mark.browser
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", JSON_PAYLOADS)
+    def test_v4_json_in_browser(base, open_page, level, payload):
+        from urllib.parse import urlencode
+        page, alerts = open_page(f"{base}/xss_json.php?" + urlencode({"title": payload, "action": "search"}), level)
+&gt;       assert alerts == []
+E       AssertionError: assert ['1'] == []
+E         
+E         Left contains one more item: '1'
+E         Use -v to get more diff
+
+tests/test_xss_regression.py:94: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v4_json_in_browser[';alert(1);//-1]" time="0.708" /><testcase classname="tests.test_xss_regression" name="test_v4_json_in_browser[';alert(1);//-2]" time="0.694" /><testcase classname="tests.test_xss_regression" name="test_v4_json_in_browser[&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;-0]" time="0.716"><failure message="AssertionError: assert ['1'] == []&#10;  &#10;  Left contains one more item: '1'&#10;  Use -v to get more diff">base = 'http://127.0.0.1:8081'
+open_page = &lt;function open_page.&lt;locals&gt;._open at 0x7f5e7ef43380&gt;, level = '0'
+payload = '&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;'
+
+    @pytest.mark.browser
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", JSON_PAYLOADS)
+    def test_v4_json_in_browser(base, open_page, level, payload):
+        from urllib.parse import urlencode
+        page, alerts = open_page(f"{base}/xss_json.php?" + urlencode({"title": payload, "action": "search"}), level)
+&gt;       assert alerts == []
+E       AssertionError: assert ['1'] == []
+E         
+E         Left contains one more item: '1'
+E         Use -v to get more diff
+
+tests/test_xss_regression.py:94: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v4_json_in_browser[&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;-1]" time="0.718" /><testcase classname="tests.test_xss_regression" name="test_v4_json_in_browser[&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;-2]" time="0.722" /><testcase classname="tests.test_xss_regression" name="test_v4_json_in_browser[\\u003cimg src=x onerror=alert(1)\\u003e-0]" time="0.699"><failure message="AssertionError: assert ['1'] == []&#10;  &#10;  Left contains one more item: '1'&#10;  Use -v to get more diff">base = 'http://127.0.0.1:8081'
+open_page = &lt;function open_page.&lt;locals&gt;._open at 0x7f5e7ef43ce0&gt;, level = '0'
+payload = '\\u003cimg src=x onerror=alert(1)\\u003e'
+
+    @pytest.mark.browser
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", JSON_PAYLOADS)
+    def test_v4_json_in_browser(base, open_page, level, payload):
+        from urllib.parse import urlencode
+        page, alerts = open_page(f"{base}/xss_json.php?" + urlencode({"title": payload, "action": "search"}), level)
+&gt;       assert alerts == []
+E       AssertionError: assert ['1'] == []
+E         
+E         Left contains one more item: '1'
+E         Use -v to get more diff
+
+tests/test_xss_regression.py:94: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v4_json_in_browser[\\u003cimg src=x onerror=alert(1)\\u003e-1]" time="0.691"><failure message="AssertionError: assert ['1'] == []&#10;  &#10;  Left contains one more item: '1'&#10;  Use -v to get more diff">base = 'http://127.0.0.1:8081'
+open_page = &lt;function open_page.&lt;locals&gt;._open at 0x7f5e7ef844a0&gt;, level = '1'
+payload = '\\u003cimg src=x onerror=alert(1)\\u003e'
+
+    @pytest.mark.browser
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", JSON_PAYLOADS)
+    def test_v4_json_in_browser(base, open_page, level, payload):
+        from urllib.parse import urlencode
+        page, alerts = open_page(f"{base}/xss_json.php?" + urlencode({"title": payload, "action": "search"}), level)
+&gt;       assert alerts == []
+E       AssertionError: assert ['1'] == []
+E         
+E         Left contains one more item: '1'
+E         Use -v to get more diff
+
+tests/test_xss_regression.py:94: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v4_json_in_browser[\\u003cimg src=x onerror=alert(1)\\u003e-2]" time="0.694"><failure message="AssertionError: assert ['1'] == []&#10;  &#10;  Left contains one more item: '1'&#10;  Use -v to get more diff">base = 'http://127.0.0.1:8081'
+open_page = &lt;function open_page.&lt;locals&gt;._open at 0x7f5e7ef845e0&gt;, level = '2'
+payload = '\\u003cimg src=x onerror=alert(1)\\u003e'
+
+    @pytest.mark.browser
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", JSON_PAYLOADS)
+    def test_v4_json_in_browser(base, open_page, level, payload):
+        from urllib.parse import urlencode
+        page, alerts = open_page(f"{base}/xss_json.php?" + urlencode({"title": payload, "action": "search"}), level)
+&gt;       assert alerts == []
+E       AssertionError: assert ['1'] == []
+E         
+E         Left contains one more item: '1'
+E         Use -v to get more diff
+
+tests/test_xss_regression.py:94: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v4_json_in_browser[&quot;}]}';alert(1);//-0]" time="0.699"><failure message="AssertionError: assert ['1'] == []&#10;  &#10;  Left contains one more item: '1'&#10;  Use -v to get more diff">base = 'http://127.0.0.1:8081'
+open_page = &lt;function open_page.&lt;locals&gt;._open at 0x7f5e7ef6cb80&gt;, level = '0'
+payload = '"}]}\';alert(1);//'
+
+    @pytest.mark.browser
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", JSON_PAYLOADS)
+    def test_v4_json_in_browser(base, open_page, level, payload):
+        from urllib.parse import urlencode
+        page, alerts = open_page(f"{base}/xss_json.php?" + urlencode({"title": payload, "action": "search"}), level)
+&gt;       assert alerts == []
+E       AssertionError: assert ['1'] == []
+E         
+E         Left contains one more item: '1'
+E         Use -v to get more diff
+
+tests/test_xss_regression.py:94: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v4_json_in_browser[&quot;}]}';alert(1);//-1]" time="0.721" /><testcase classname="tests.test_xss_regression" name="test_v4_json_in_browser[&quot;}]}';alert(1);//-2]" time="0.723" /><testcase classname="tests.test_xss_regression" name="test_v4_json_still_works" time="0.009" /><testcase classname="tests.test_xss_regression" name="test_v5_eval_rejects_input[alert(document.cookie)-0]" time="0.009"><failure message="assert 'alert(document.cookie)' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  'alert(document.cookie)' is contained here:&#10;    ent.write(alert(document.cookie))&quot;);&#10;    &#10;        &lt;/script&gt;&#10;    &#10;        &lt;/p&gt;...&#10;  &#10;  ...Full output truncated (66 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '0', payload = 'alert(document.cookie)'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", ["alert(document.cookie)", "Date());alert(1", "1)//"])
+    def test_v5_eval_rejects_input(base, session_for, level, payload):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_eval.php", params={"date": payload})
+&gt;       assert payload not in r.text
+E       assert 'alert(document.cookie)' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         'alert(document.cookie)' is contained here:
+E           ent.write(alert(document.cookie))");
+E           
+E               &lt;/script&gt;
+E           
+E               &lt;/p&gt;...
+E         
+E         ...Full output truncated (66 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:111: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v5_eval_rejects_input[alert(document.cookie)-1]" time="0.005"><failure message="assert 'alert(document.cookie)' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  'alert(document.cookie)' is contained here:&#10;    ent.write(alert(document.cookie))&quot;);&#10;    &#10;        &lt;/script&gt;&#10;    &#10;        &lt;/p&gt;...&#10;  &#10;  ...Full output truncated (66 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '1', payload = 'alert(document.cookie)'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", ["alert(document.cookie)", "Date());alert(1", "1)//"])
+    def test_v5_eval_rejects_input(base, session_for, level, payload):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_eval.php", params={"date": payload})
+&gt;       assert payload not in r.text
+E       assert 'alert(document.cookie)' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         'alert(document.cookie)' is contained here:
+E           ent.write(alert(document.cookie))");
+E           
+E               &lt;/script&gt;
+E           
+E               &lt;/p&gt;...
+E         
+E         ...Full output truncated (66 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:111: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v5_eval_rejects_input[alert(document.cookie)-2]" time="0.005" /><testcase classname="tests.test_xss_regression" name="test_v5_eval_rejects_input[Date());alert(1-0]" time="0.005"><failure message="assert 'Date());alert(1' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  'Date());alert(1' is contained here:&#10;    ent.write(Date());alert(1)&quot;);&#10;    &#10;        &lt;/script&gt;&#10;    &#10;        &lt;/p&gt;...&#10;  &#10;  ...Full output truncated (66 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '0', payload = 'Date());alert(1'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", ["alert(document.cookie)", "Date());alert(1", "1)//"])
+    def test_v5_eval_rejects_input(base, session_for, level, payload):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_eval.php", params={"date": payload})
+&gt;       assert payload not in r.text
+E       assert 'Date());alert(1' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         'Date());alert(1' is contained here:
+E           ent.write(Date());alert(1)");
+E           
+E               &lt;/script&gt;
+E           
+E               &lt;/p&gt;...
+E         
+E         ...Full output truncated (66 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:111: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v5_eval_rejects_input[Date());alert(1-1]" time="0.005"><failure message="assert 'Date());alert(1' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  'Date());alert(1' is contained here:&#10;    ent.write(Date());alert(1)&quot;);&#10;    &#10;        &lt;/script&gt;&#10;    &#10;        &lt;/p&gt;...&#10;  &#10;  ...Full output truncated (66 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '1', payload = 'Date());alert(1'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", ["alert(document.cookie)", "Date());alert(1", "1)//"])
+    def test_v5_eval_rejects_input(base, session_for, level, payload):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_eval.php", params={"date": payload})
+&gt;       assert payload not in r.text
+E       assert 'Date());alert(1' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         'Date());alert(1' is contained here:
+E           ent.write(Date());alert(1)");
+E           
+E               &lt;/script&gt;
+E           
+E               &lt;/p&gt;...
+E         
+E         ...Full output truncated (66 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:111: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v5_eval_rejects_input[Date());alert(1-2]" time="0.004" /><testcase classname="tests.test_xss_regression" name="test_v5_eval_rejects_input[1)//-0]" time="0.005"><failure message="assert '1)//' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  '1)//' is contained here:&#10;    ent.write(1)//)&quot;);&#10;  ?           ++++&#10;    &#10;        &lt;/script&gt;&#10;    ...&#10;  &#10;  ...Full output truncated (67 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '0', payload = '1)//'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", ["alert(document.cookie)", "Date());alert(1", "1)//"])
+    def test_v5_eval_rejects_input(base, session_for, level, payload):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_eval.php", params={"date": payload})
+&gt;       assert payload not in r.text
+E       assert '1)//' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         '1)//' is contained here:
+E           ent.write(1)//)");
+E         ?           ++++
+E           
+E               &lt;/script&gt;
+E           ...
+E         
+E         ...Full output truncated (67 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:111: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v5_eval_rejects_input[1)//-1]" time="0.005"><failure message="assert '1)//' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  '1)//' is contained here:&#10;    ent.write(1)//)&quot;);&#10;  ?           ++++&#10;    &#10;        &lt;/script&gt;&#10;    ...&#10;  &#10;  ...Full output truncated (67 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '1', payload = '1)//'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    @pytest.mark.parametrize("payload", ["alert(document.cookie)", "Date());alert(1", "1)//"])
+    def test_v5_eval_rejects_input(base, session_for, level, payload):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_eval.php", params={"date": payload})
+&gt;       assert payload not in r.text
+E       assert '1)//' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         '1)//' is contained here:
+E           ent.write(1)//)");
+E         ?           ++++
+E           
+E               &lt;/script&gt;
+E           ...
+E         
+E         ...Full output truncated (67 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:111: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v5_eval_rejects_input[1)//-2]" time="0.006" /><testcase classname="tests.test_xss_regression" name="test_v5_eval_in_browser[0]" time="0.669"><failure message="AssertionError: assert ['PHPSESSID=f...rity_level=0'] == []&#10;  &#10;  Left contains one more item: 'PHPSESSID=f2reli7ss6e404aj6fv6jjnp52; security_level=0'&#10;  Use -v to get more diff">base = 'http://127.0.0.1:8081'
+open_page = &lt;function open_page.&lt;locals&gt;._open at 0x7f5e7ef6dee0&gt;, level = '0'
+
+    @pytest.mark.browser
+    @pytest.mark.parametrize("level", LEVELS)
+    def test_v5_eval_in_browser(base, open_page, level):
+        page, alerts = open_page(f"{base}/xss_eval.php?date=alert(document.cookie)", level)
+&gt;       assert alerts == []
+E       AssertionError: assert ['PHPSESSID=f...rity_level=0'] == []
+E         
+E         Left contains one more item: 'PHPSESSID=f2reli7ss6e404aj6fv6jjnp52; security_level=0'
+E         Use -v to get more diff
+
+tests/test_xss_regression.py:119: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v5_eval_in_browser[1]" time="0.708"><failure message="AssertionError: assert ['PHPSESSID=c...rity_level=1'] == []&#10;  &#10;  Left contains one more item: 'PHPSESSID=cbmas0tkgl66l9otg5ag7no5or; security_level=1'&#10;  Use -v to get more diff">base = 'http://127.0.0.1:8081'
+open_page = &lt;function open_page.&lt;locals&gt;._open at 0x7f5e7ef6c7c0&gt;, level = '1'
+
+    @pytest.mark.browser
+    @pytest.mark.parametrize("level", LEVELS)
+    def test_v5_eval_in_browser(base, open_page, level):
+        page, alerts = open_page(f"{base}/xss_eval.php?date=alert(document.cookie)", level)
+&gt;       assert alerts == []
+E       AssertionError: assert ['PHPSESSID=c...rity_level=1'] == []
+E         
+E         Left contains one more item: 'PHPSESSID=cbmas0tkgl66l9otg5ag7no5or; security_level=1'
+E         Use -v to get more diff
+
+tests/test_xss_regression.py:119: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v5_eval_in_browser[2]" time="0.680" /><testcase classname="tests.test_xss_regression" name="test_v5_eval_valid_value_works" time="0.009"><failure message="assert 'document.write(Date());' in '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    \n&lt;head&gt;\n        \n&lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;&gt;\...mit&quot; name=&quot;form_bug&quot; value=&quot;submit&quot;&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;'&#10; +  where '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    \n&lt;head&gt;\n        \n&lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;&gt;\...mit&quot; name=&quot;form_bug&quot; value=&quot;submit&quot;&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;' = &lt;Response [200]&gt;.text">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+
+    def test_v5_eval_valid_value_works(base, session_for):
+        s = session_for("0")
+        r = s.get(f"{base}/xss_eval.php", params={"date": "Date()"})
+&gt;       assert "document.write(Date());" in r.text
+E       assert 'document.write(Date());' in '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    \n&lt;head&gt;\n        \n&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;\...mit" name="form_bug" value="submit"&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;'
+E        +  where '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    \n&lt;head&gt;\n        \n&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;\...mit" name="form_bug" value="submit"&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;' = &lt;Response [200]&gt;.text
+
+tests/test_xss_regression.py:125: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v5_no_eval_in_source" time="0.000" /><testcase classname="tests.test_xss_regression" name="test_v6_stored_blog[0]" time="0.016"><failure message="AssertionError: assert '&lt;script&gt;alert(' not in '&gt;\n\n      ...   \n&lt;/html&gt;'&#10;  &#10;  '&lt;script&gt;alert(' is contained here:&#10;          &lt;td&gt;&lt;script&gt;alert(document.domain)&lt;/script&gt;&lt;/td&gt;&#10;  ?           ++++++++++++++&#10;    &#10;            &lt;/tr&gt;&#10;    ...&#10;  &#10;  ...Full output truncated (202 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '0'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    def test_v6_stored_blog(base, session_for, level):
+        s = session_for(level)
+        payload = f"&lt;script&gt;alert('blog{level}')&lt;/script&gt;"
+        s.post(f"{base}/xss_stored_1.php", data={"entry": payload, "blog": "submit", "entry_add": ""})
+        body = s.get(f"{base}/xss_stored_1.php").text
+&gt;       assert "&lt;script&gt;alert(" not in body.split('id="table_yellow"')[-1]
+E       AssertionError: assert '&lt;script&gt;alert(' not in '&gt;\n\n      ...   \n&lt;/html&gt;'
+E         
+E         '&lt;script&gt;alert(' is contained here:
+E                 &lt;td&gt;&lt;script&gt;alert(document.domain)&lt;/script&gt;&lt;/td&gt;
+E         ?           ++++++++++++++
+E           
+E                   &lt;/tr&gt;
+E           ...
+E         
+E         ...Full output truncated (202 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:140: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v6_stored_blog[1]" time="0.009"><failure message="AssertionError: assert '&lt;script&gt;alert(' not in '&gt;\n\n      ...   \n&lt;/html&gt;'&#10;  &#10;  '&lt;script&gt;alert(' is contained here:&#10;          &lt;td&gt;&lt;script&gt;alert(document.domain)&lt;/script&gt;&lt;/td&gt;&#10;  ?           ++++++++++++++&#10;    &#10;            &lt;/tr&gt;&#10;    ...&#10;  &#10;  ...Full output truncated (211 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '1'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    def test_v6_stored_blog(base, session_for, level):
+        s = session_for(level)
+        payload = f"&lt;script&gt;alert('blog{level}')&lt;/script&gt;"
+        s.post(f"{base}/xss_stored_1.php", data={"entry": payload, "blog": "submit", "entry_add": ""})
+        body = s.get(f"{base}/xss_stored_1.php").text
+&gt;       assert "&lt;script&gt;alert(" not in body.split('id="table_yellow"')[-1]
+E       AssertionError: assert '&lt;script&gt;alert(' not in '&gt;\n\n      ...   \n&lt;/html&gt;'
+E         
+E         '&lt;script&gt;alert(' is contained here:
+E                 &lt;td&gt;&lt;script&gt;alert(document.domain)&lt;/script&gt;&lt;/td&gt;
+E         ?           ++++++++++++++
+E           
+E                   &lt;/tr&gt;
+E           ...
+E         
+E         ...Full output truncated (211 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:140: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v6_stored_blog[2]" time="0.008" /><testcase classname="tests.test_xss_regression" name="test_v6_stored_blog_in_browser[0]" time="0.846"><failure message="AssertionError: assert ['127.0.0.1',... 'blog2', ...] == []&#10;  &#10;  Left contains 19 more items, first extra item: '127.0.0.1'&#10;  Use -v to get more diff">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+open_page = &lt;function open_page.&lt;locals&gt;._open at 0x7f5e7eff3c40&gt;, level = '0'
+
+    @pytest.mark.browser
+    @pytest.mark.parametrize("level", LEVELS)
+    def test_v6_stored_blog_in_browser(base, session_for, open_page, level):
+        s = session_for(level)
+        s.post(f"{base}/xss_stored_1.php",
+               data={"entry": "&lt;img src=x onerror=alert(1)&gt;", "blog": "submit", "entry_add": ""})
+        page, alerts = open_page(f"{base}/xss_stored_1.php", level)
+&gt;       assert alerts == []
+E       AssertionError: assert ['127.0.0.1',... 'blog2', ...] == []
+E         
+E         Left contains 19 more items, first extra item: '127.0.0.1'
+E         Use -v to get more diff
+
+tests/test_xss_regression.py:151: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v6_stored_blog_in_browser[1]" time="0.792"><failure message="AssertionError: assert ['127.0.0.1',...'1', '1', ...] == []&#10;  &#10;  Left contains 11 more items, first extra item: '127.0.0.1'&#10;  Use -v to get more diff">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+open_page = &lt;function open_page.&lt;locals&gt;._open at 0x7f5e7efbd620&gt;, level = '1'
+
+    @pytest.mark.browser
+    @pytest.mark.parametrize("level", LEVELS)
+    def test_v6_stored_blog_in_browser(base, session_for, open_page, level):
+        s = session_for(level)
+        s.post(f"{base}/xss_stored_1.php",
+               data={"entry": "&lt;img src=x onerror=alert(1)&gt;", "blog": "submit", "entry_add": ""})
+        page, alerts = open_page(f"{base}/xss_stored_1.php", level)
+&gt;       assert alerts == []
+E       AssertionError: assert ['127.0.0.1',...'1', '1', ...] == []
+E         
+E         Left contains 11 more items, first extra item: '127.0.0.1'
+E         Use -v to get more diff
+
+tests/test_xss_regression.py:151: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v6_stored_blog_in_browser[2]" time="0.710" /><testcase classname="tests.test_xss_regression" name="test_v7_stored_user_agent[0]" time="0.022"><failure message="assert &quot;&lt;img src=x ...lert('ua0')&gt;&quot; not in '&lt;!DOCTYPE h...&gt;\n\n&lt;/html&gt;'&#10;  &#10;  &quot;&lt;img src=x onerror=alert('ua0')&gt;&quot; is contained here:&#10;         &lt;td&gt;&lt;img src=x onerror=alert('ua0')&gt;&lt;/td&gt;&#10;    &#10;            &lt;/tr&gt;&#10;    &#10;            &lt;tr height=&quot;40&quot;&gt;...&#10;  &#10;  ...Full output truncated (74 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '0'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    def test_v7_stored_user_agent(base, session_for, level):
+        s = session_for(level)
+        ua = f"&lt;img src=x onerror=alert('ua{level}')&gt;"
+        s.get(f"{base}/xss_stored_4.php", headers={"User-Agent": ua})
+        body = s.get(f"{base}/xss_stored_4.php", headers={"User-Agent": "pytest"}).text
+&gt;       assert ua not in body
+E       assert "&lt;img src=x ...lert('ua0')&gt;" not in '&lt;!DOCTYPE h...&gt;\n\n&lt;/html&gt;'
+E         
+E         "&lt;img src=x onerror=alert('ua0')&gt;" is contained here:
+E                &lt;td&gt;&lt;img src=x onerror=alert('ua0')&gt;&lt;/td&gt;
+E           
+E                   &lt;/tr&gt;
+E           
+E                   &lt;tr height="40"&gt;...
+E         
+E         ...Full output truncated (74 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:161: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v7_stored_user_agent[1]" time="0.008"><failure message="assert False&#10; +  where False = any(&lt;generator object test_v7_stored_user_agent.&lt;locals&gt;.&lt;genexpr&gt; at 0x7f5e7f2bd8a0&gt;)">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '1'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    def test_v7_stored_user_agent(base, session_for, level):
+        s = session_for(level)
+        ua = f"&lt;img src=x onerror=alert('ua{level}')&gt;"
+        s.get(f"{base}/xss_stored_4.php", headers={"User-Agent": ua})
+        body = s.get(f"{base}/xss_stored_4.php", headers={"User-Agent": "pytest"}).text
+        assert ua not in body
+&gt;       assert any(v in body for v in encoded(ua))
+E       assert False
+E        +  where False = any(&lt;generator object test_v7_stored_user_agent.&lt;locals&gt;.&lt;genexpr&gt; at 0x7f5e7f2bd8a0&gt;)
+
+tests/test_xss_regression.py:162: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_v7_stored_user_agent[2]" time="0.008" /><testcase classname="tests.test_xss_regression" name="test_v7_stored_user_agent_in_browser" time="1.301"><failure message="AssertionError: assert ['ua', 'ua', 'ua'] == []&#10;  &#10;  Left contains 3 more items, first extra item: 'ua'&#10;  Use -v to get more diff">base = 'http://127.0.0.1:8081'
+open_page = &lt;function open_page.&lt;locals&gt;._open at 0x7f5e7ef86d40&gt;
+
+    @pytest.mark.browser
+    def test_v7_stored_user_agent_in_browser(base, open_page):
+        page, alerts = open_page(f"{base}/xss_stored_4.php", "0",
+                                 user_agent="&lt;svg onload=alert('ua')&gt;")
+        page.reload()
+        page.wait_for_timeout(500)
+&gt;       assert alerts == []
+E       AssertionError: assert ['ua', 'ua', 'ua'] == []
+E         
+E         Left contains 3 more items, first extra item: 'ua'
+E         Use -v to get more diff
+
+tests/test_xss_regression.py:171: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_referer_page[0]" time="0.015"><failure message="AssertionError: payload повернувся без кодування&#10;assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:&#10;    erer: &lt;i&gt;&lt;script&gt;alert(1)&lt;/script&gt;&lt;/i&gt;&lt;/p&gt;    &#10;    &#10;    &lt;/div&gt;&#10;        &#10;    &lt;div id=&quot;side&quot;&gt;    ...&#10;  &#10;  ...Full output truncated (62 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '0'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    def test_referer_page(base, session_for, level):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_referer.php", headers={"Referer": SCRIPT})
+&gt;       assert_encoded(r.text, SCRIPT)
+
+tests/test_xss_regression.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+body = '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    \n&lt;head&gt;\n        \n&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;\...mit" name="form_bug" value="submit"&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;'
+payload = '&lt;script&gt;alert(1)&lt;/script&gt;'
+
+    def assert_encoded(body: str, payload: str):
+&gt;       assert payload not in body, "payload повернувся без кодування"
+E       AssertionError: payload повернувся без кодування
+E       assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:
+E           erer: &lt;i&gt;&lt;script&gt;alert(1)&lt;/script&gt;&lt;/i&gt;&lt;/p&gt;    
+E           
+E           &lt;/div&gt;
+E               
+E           &lt;div id="side"&gt;    ...
+E         
+E         ...Full output truncated (62 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:30: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_referer_page[1]" time="0.006"><failure message="AssertionError: payload повернувся без кодування&#10;assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:&#10;    erer: &lt;i&gt;&lt;script&gt;alert(1)&lt;/script&gt;&lt;/i&gt;&lt;/p&gt;    &#10;    &#10;    &lt;/div&gt;&#10;        &#10;    &lt;div id=&quot;side&quot;&gt;    ...&#10;  &#10;  ...Full output truncated (62 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '1'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    def test_referer_page(base, session_for, level):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_referer.php", headers={"Referer": SCRIPT})
+&gt;       assert_encoded(r.text, SCRIPT)
+
+tests/test_xss_regression.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+body = '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n    \n&lt;head&gt;\n        \n&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;\...mit" name="form_bug" value="submit"&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;'
+payload = '&lt;script&gt;alert(1)&lt;/script&gt;'
+
+    def assert_encoded(body: str, payload: str):
+&gt;       assert payload not in body, "payload повернувся без кодування"
+E       AssertionError: payload повернувся без кодування
+E       assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:
+E           erer: &lt;i&gt;&lt;script&gt;alert(1)&lt;/script&gt;&lt;/i&gt;&lt;/p&gt;    
+E           
+E           &lt;/div&gt;
+E               
+E           &lt;div id="side"&gt;    ...
+E         
+E         ...Full output truncated (62 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:30: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_referer_page[2]" time="0.005" /><testcase classname="tests.test_xss_regression" name="test_user_agent_page[0]" time="0.006"><failure message="AssertionError: payload повернувся без кодування&#10;assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...&gt;\n\n&lt;/html&gt;'&#10;  &#10;  '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:&#10;    gent: &lt;i&gt;&lt;script&gt;alert(1)&lt;/script&gt;&lt;/i&gt;&lt;/p&gt;&#10;    &#10;    &lt;/div&gt;&#10;    &#10;    &lt;div id=&quot;side&quot;&gt;...&#10;  &#10;  ...Full output truncated (62 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '0'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    def test_user_agent_page(base, session_for, level):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_user_agent.php", headers={"User-Agent": SCRIPT})
+&gt;       assert_encoded(r.text, SCRIPT)
+
+tests/test_xss_regression.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+body = '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n\n&lt;head&gt;\n\n&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;\n\n&lt;!--&lt;link...     &lt;button type="submit" name="form_bug" value="submit"&gt;Hack&lt;/button&gt;\n\n    &lt;/form&gt;\n\n&lt;/div&gt;\n\n&lt;/body&gt;\n\n&lt;/html&gt;'
+payload = '&lt;script&gt;alert(1)&lt;/script&gt;'
+
+    def assert_encoded(body: str, payload: str):
+&gt;       assert payload not in body, "payload повернувся без кодування"
+E       AssertionError: payload повернувся без кодування
+E       assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...&gt;\n\n&lt;/html&gt;'
+E         
+E         '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:
+E           gent: &lt;i&gt;&lt;script&gt;alert(1)&lt;/script&gt;&lt;/i&gt;&lt;/p&gt;
+E           
+E           &lt;/div&gt;
+E           
+E           &lt;div id="side"&gt;...
+E         
+E         ...Full output truncated (62 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:30: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_user_agent_page[1]" time="0.006"><failure message="AssertionError: payload повернувся без кодування&#10;assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...&gt;\n\n&lt;/html&gt;'&#10;  &#10;  '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:&#10;    gent: &lt;i&gt;&lt;script&gt;alert(1)&lt;/script&gt;&lt;/i&gt;&lt;/p&gt;&#10;    &#10;    &lt;/div&gt;&#10;    &#10;    &lt;div id=&quot;side&quot;&gt;...&#10;  &#10;  ...Full output truncated (62 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '1'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    def test_user_agent_page(base, session_for, level):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_user_agent.php", headers={"User-Agent": SCRIPT})
+&gt;       assert_encoded(r.text, SCRIPT)
+
+tests/test_xss_regression.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+body = '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n\n&lt;head&gt;\n\n&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;\n\n&lt;!--&lt;link...     &lt;button type="submit" name="form_bug" value="submit"&gt;Hack&lt;/button&gt;\n\n    &lt;/form&gt;\n\n&lt;/div&gt;\n\n&lt;/body&gt;\n\n&lt;/html&gt;'
+payload = '&lt;script&gt;alert(1)&lt;/script&gt;'
+
+    def assert_encoded(body: str, payload: str):
+&gt;       assert payload not in body, "payload повернувся без кодування"
+E       AssertionError: payload повернувся без кодування
+E       assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...&gt;\n\n&lt;/html&gt;'
+E         
+E         '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:
+E           gent: &lt;i&gt;&lt;script&gt;alert(1)&lt;/script&gt;&lt;/i&gt;&lt;/p&gt;
+E           
+E           &lt;/div&gt;
+E           
+E           &lt;div id="side"&gt;...
+E         
+E         ...Full output truncated (62 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:30: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_user_agent_page[2]" time="0.006" /><testcase classname="tests.test_xss_regression" name="test_custom_header_page[0]" time="0.006"><failure message="AssertionError: payload повернувся без кодування&#10;assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:&#10;    der:&#10;    &#10;    &lt;i&gt;&lt;script&gt;alert(1)&lt;/script&gt;&lt;/i&gt;    &lt;/p&gt;&#10;    &#10;    &lt;/div&gt;...&#10;  &#10;  ...Full output truncated (64 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '0'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    def test_custom_header_page(base, session_for, level):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_custom_header.php", headers={"bWAPP": SCRIPT})
+&gt;       assert_encoded(r.text, SCRIPT)
+
+tests/test_xss_regression.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+body = '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n\n&lt;head&gt;\n\n&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;\n\n&lt;!--&lt;link...mit" name="form_bug" value="submit"&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;'
+payload = '&lt;script&gt;alert(1)&lt;/script&gt;'
+
+    def assert_encoded(body: str, payload: str):
+&gt;       assert payload not in body, "payload повернувся без кодування"
+E       AssertionError: payload повернувся без кодування
+E       assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:
+E           der:
+E           
+E           &lt;i&gt;&lt;script&gt;alert(1)&lt;/script&gt;&lt;/i&gt;    &lt;/p&gt;
+E           
+E           &lt;/div&gt;...
+E         
+E         ...Full output truncated (64 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:30: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_custom_header_page[1]" time="0.005"><failure message="AssertionError: payload повернувся без кодування&#10;assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'&#10;  &#10;  '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:&#10;    der:&#10;    &#10;    &lt;i&gt;&lt;script&gt;alert(1)&lt;/script&gt;&lt;/i&gt;    &lt;/p&gt;&#10;    &#10;    &lt;/div&gt;...&#10;  &#10;  ...Full output truncated (64 lines hidden), use '-vv' to show">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '1'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    def test_custom_header_page(base, session_for, level):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_custom_header.php", headers={"bWAPP": SCRIPT})
+&gt;       assert_encoded(r.text, SCRIPT)
+
+tests/test_xss_regression.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+body = '&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n\n&lt;head&gt;\n\n&lt;meta http-equiv="Content-Type" content="text/html; charset=UTF-8"&gt;\n\n&lt;!--&lt;link...mit" name="form_bug" value="submit"&gt;Hack&lt;/button&gt;\n        \n    &lt;/form&gt;\n    \n&lt;/div&gt;\n      \n&lt;/body&gt;\n    \n&lt;/html&gt;'
+payload = '&lt;script&gt;alert(1)&lt;/script&gt;'
+
+    def assert_encoded(body: str, payload: str):
+&gt;       assert payload not in body, "payload повернувся без кодування"
+E       AssertionError: payload повернувся без кодування
+E       assert '&lt;script&gt;alert(1)&lt;/script&gt;' not in '&lt;!DOCTYPE h...   \n&lt;/html&gt;'
+E         
+E         '&lt;script&gt;alert(1)&lt;/script&gt;' is contained here:
+E           der:
+E           
+E           &lt;i&gt;&lt;script&gt;alert(1)&lt;/script&gt;&lt;/i&gt;    &lt;/p&gt;
+E           
+E           &lt;/div&gt;...
+E         
+E         ...Full output truncated (64 lines hidden), use '-vv' to show
+
+tests/test_xss_regression.py:30: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_custom_header_page[2]" time="0.006" /><testcase classname="tests.test_xss_regression" name="test_ajax_xml_backend[0]" time="0.006"><failure message="AssertionError: assert '&lt;img src=x ...or=alert(1)&gt;' not in '&lt;?xml versi...(&lt;/response&gt;'&#10;  &#10;  '&lt;img src=x onerror=alert(1)&gt;' is contained here:&#10;    &lt;response&gt;&lt;img src=x onerror=alert(1)&gt;??? Sorry, we don't have that movie :(&lt;/response&gt;&#10;  ?           ++++++++++++++++++++++++++++">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '0'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    def test_ajax_xml_backend(base, session_for, level):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_ajax_1-2.php", params={"title": IMG})
+&gt;       assert IMG not in r.text
+E       AssertionError: assert '&lt;img src=x ...or=alert(1)&gt;' not in '&lt;?xml versi...(&lt;/response&gt;'
+E         
+E         '&lt;img src=x onerror=alert(1)&gt;' is contained here:
+E           &lt;response&gt;&lt;img src=x onerror=alert(1)&gt;??? Sorry, we don't have that movie :(&lt;/response&gt;
+E         ?           ++++++++++++++++++++++++++++
+
+tests/test_xss_regression.py:200: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_ajax_xml_backend[1]" time="0.006"><failure message="AssertionError: assert '&lt;img src=x ...or=alert(1)&gt;' not in '&lt;?xml versi...(&lt;/response&gt;'&#10;  &#10;  '&lt;img src=x onerror=alert(1)&gt;' is contained here:&#10;    &lt;response&gt;&lt;img src=x onerror=alert(1)&gt;??? Sorry, we don't have that movie :(&lt;/response&gt;&#10;  ?           ++++++++++++++++++++++++++++">base = 'http://127.0.0.1:8081', session_for = &lt;function login at 0x7f5e8013d4e0&gt;
+level = '1'
+
+    @pytest.mark.parametrize("level", LEVELS)
+    def test_ajax_xml_backend(base, session_for, level):
+        s = session_for(level)
+        r = s.get(f"{base}/xss_ajax_1-2.php", params={"title": IMG})
+&gt;       assert IMG not in r.text
+E       AssertionError: assert '&lt;img src=x ...or=alert(1)&gt;' not in '&lt;?xml versi...(&lt;/response&gt;'
+E         
+E         '&lt;img src=x onerror=alert(1)&gt;' is contained here:
+E           &lt;response&gt;&lt;img src=x onerror=alert(1)&gt;??? Sorry, we don't have that movie :(&lt;/response&gt;
+E         ?           ++++++++++++++++++++++++++++
+
+tests/test_xss_regression.py:200: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_ajax_xml_backend[2]" time="0.005" /><testcase classname="tests.test_xss_regression" name="test_ajax_js_uses_textcontent" time="0.000" /><testcase classname="tests.test_xss_regression" name="test_v8_session_cookie_httponly" time="0.003"><failure message="AssertionError: assert 'HttpOnly' in 'PHPSESSID=tqgnau0rcesjd53f7pr0punqps; path=/'">base = 'http://127.0.0.1:8081'
+
+    def test_v8_session_cookie_httponly(base):
+        import requests
+        r = requests.post(f"{base}/login.php", data={"login": "bee", "password": "bug",
+                                                     "security_level": "0", "form": "submit"},
+                          allow_redirects=False)
+        sc = [h for h in r.raw.headers.getlist("Set-Cookie") if h.startswith("PHPSESSID")]
+        assert sc, "PHPSESSID не встановлено"
+&gt;       assert "HttpOnly" in sc[0]
+E       AssertionError: assert 'HttpOnly' in 'PHPSESSID=tqgnau0rcesjd53f7pr0punqps; path=/'
+
+tests/test_xss_regression.py:217: AssertionError</failure></testcase><testcase classname="tests.test_xss_regression" name="test_helper_safe_html" time="0.026" /><testcase classname="tests.test_xss_regression" name="test_helper_safe_js" time="0.099" /></testsuite></testsuites>
